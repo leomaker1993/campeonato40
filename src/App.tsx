@@ -17,7 +17,7 @@ import { initializeChampionship } from './lib/firebase';
 type Tab = 'llave' | 'mesas' | 'inscripcion' | 'config' | 'sorteo' | 'podio' | 'compartir' | 'respaldo';
 
 function AppContent() {
-  const { isEditor } = useAuth();
+  const { isEditor, isAdmin } = useAuth();
   const { data, error } = useChampionship();
   const [activeTab, setActiveTab] = useState<Tab>('llave');
   const [showLogin, setShowLogin] = useState(false);
@@ -34,14 +34,14 @@ function AppContent() {
     { id: 'compartir', label: 'Compartir' },
   ];
 
-  const editorTabs: { id: Tab; label: string }[] = [
+  const adminTabs: { id: Tab; label: string }[] = [
     { id: 'inscripcion', label: 'Inscripcion' },
     { id: 'sorteo', label: 'Sorteo' },
     { id: 'config', label: 'Config' },
     { id: 'respaldo', label: 'Respaldo' },
   ];
 
-  const tabs = isEditor ? [...publicTabs, ...editorTabs] : publicTabs;
+  const tabs = isAdmin ? [...publicTabs, ...adminTabs] : publicTabs;
 
   if (showProjection) {
     return <ProjectionView onClose={() => setShowProjection(false)} />;
@@ -85,10 +85,10 @@ function AppContent() {
       {activeTab === 'mesas' && <MesasView />}
       {activeTab === 'podio' && <Podium />}
       {activeTab === 'compartir' && <ShareView />}
-      {activeTab === 'inscripcion' && isEditor && <Inscription />}
-      {activeTab === 'sorteo' && isEditor && <Sorteo />}
-      {activeTab === 'config' && isEditor && <ConfigPanel />}
-      {activeTab === 'respaldo' && isEditor && <BackupView />}
+      {activeTab === 'inscripcion' && isAdmin && <Inscription />}
+      {activeTab === 'sorteo' && isAdmin && <Sorteo />}
+      {activeTab === 'config' && isAdmin && <ConfigPanel />}
+      {activeTab === 'respaldo' && isAdmin && <BackupView />}
 
       {showLogin && <LoginModal onClose={() => setShowLogin(false)} />}
     </div>

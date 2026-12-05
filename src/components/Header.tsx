@@ -11,7 +11,7 @@ function QuitoFlag() {
 }
 
 export function Header() {
-  const { isEditor, logout } = useAuth();
+  const { isEditor, isAdmin, logout } = useAuth();
   const { data, saveStatus } = useChampionship();
 
   return (
@@ -46,9 +46,12 @@ export function Header() {
             </span>
           )}
           {isEditor && (
-            <button className="btn-secondary btn-small" onClick={logout}>
-              Salir
-            </button>
+            <>
+              <span className="text-xs text-muted">{isAdmin ? 'Admin' : 'Juez'}</span>
+              <button className="btn-secondary btn-small" onClick={logout}>
+                Salir
+              </button>
+            </>
           )}
         </div>
       </div>

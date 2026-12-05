@@ -1,4 +1,5 @@
-export const EDITOR_PASSWORD = 'vg2026';
+export const ADMIN_PASSWORD = 'vg2026';
+export const JUDGE_PASSWORD = 'quito2026';
 
 export const FIREBASE_CONFIG = {
   apiKey: 'AIzaSyB3bJ8U-8J5D4KGgLyCGbqalQgNAlb4mn0',

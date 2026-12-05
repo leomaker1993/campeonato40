@@ -22,7 +22,8 @@ export function LoginModal({ onClose }: Props) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal" onClick={e => e.stopPropagation()}>
-        <h2>Acceso de Editor</h2>
+        <h2>Acceso</h2>
+        <p className="text-sm text-muted mb-8">Ingresa tu clave de administrador o juez</p>
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label>Clave</label>
