@@ -14,19 +14,26 @@ export function ProjectionView({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="projection" onClick={onClose}>
+      <img
+        src={import.meta.env.BASE_URL + 'logo-vieja-guardia.jpg'}
+        alt="Amigos de la Vieja Guardia - Comité del Pueblo"
+        className="projection-logo"
+      />
       <h1>{data.config.nombre}</h1>
+      <div className="projection-subtitle">Fiestas de Quito 2026 &bull; Amigos de la Vieja Guardia - Comité del Pueblo</div>
+      <hr className="fiesta-divider" style={{ marginBottom: '24px' }} />
 
       {isFinished ? (
         <div className="text-center">
-          <div style={{ fontSize: '72px', marginBottom: '16px' }}>🏆</div>
-          <div style={{ fontSize: '36px', fontWeight: 700 }}>
+          <div style={{ fontSize: '80px', marginBottom: '16px' }}>🏆</div>
+          <div style={{ fontFamily: "'Playfair Display', serif", fontSize: '42px', fontWeight: 900, color: '#f5d060', textShadow: '0 2px 12px rgba(212,168,36,0.4)' }}>
             {data.pairs.find(p => p.id === finalMatch!.ganadorId)?.nombre}
           </div>
-          <div style={{ fontSize: '18px', color: '#94a3b8', marginTop: '8px' }}>Campeon</div>
+          <div style={{ fontSize: '18px', color: '#c4a882', marginTop: '8px', textTransform: 'uppercase', letterSpacing: '3px' }}>Campeon</div>
         </div>
       ) : (
         <>
-          <h2 style={{ textAlign: 'center', marginBottom: '24px', color: '#94a3b8' }}>
+          <h2 style={{ textAlign: 'center', marginBottom: '24px', color: '#c4a882', fontFamily: "'Playfair Display', serif" }}>
             {getRoundName(currentRound)}
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '16px', maxWidth: '1200px', margin: '0 auto' }}>
@@ -35,29 +42,30 @@ export function ProjectionView({ onClose }: { onClose: () => void }) {
               const pairB = data.pairs.find(p => p.id === match.pairBId);
               return (
                 <div key={match.id} style={{
-                  background: '#1e293b',
+                  background: '#2a1215',
                   borderRadius: '12px',
                   padding: '16px',
+                  border: '1px solid #4a2228',
                   borderLeft: `4px solid ${
-                    match.estado === 'en_juego' ? '#f59e0b' :
-                    match.estado === 'finalizado' ? '#22c55e' : '#334155'
+                    match.estado === 'en_juego' ? '#d4a824' :
+                    match.estado === 'finalizado' ? '#22c55e' : '#4a2228'
                   }`,
                 }}>
-                  <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '8px' }}>
+                  <div style={{ fontSize: '12px', color: '#c4a882', marginBottom: '8px' }}>
                     Mesa {match.mesa ?? '-'}
                   </div>
                   <div style={{
-                    fontSize: '18px',
+                    fontSize: '20px',
                     fontWeight: match.ganadorId === match.pairAId ? 700 : 400,
-                    color: match.ganadorId === match.pairAId ? '#22c55e' : 'white',
+                    color: match.ganadorId === match.pairAId ? '#f5d060' : '#fef3e2',
                     marginBottom: '4px',
                   }}>
                     {pairA?.nombre} {match.estado === 'finalizado' ? (match.walkover ? 'W.O.' : match.chicasA) : ''}
                   </div>
                   <div style={{
-                    fontSize: '18px',
+                    fontSize: '20px',
                     fontWeight: match.ganadorId === match.pairBId ? 700 : 400,
-                    color: match.ganadorId === match.pairBId ? '#22c55e' : 'white',
+                    color: match.ganadorId === match.pairBId ? '#f5d060' : '#fef3e2',
                   }}>
                     {pairB?.nombre} {match.estado === 'finalizado' ? (match.walkover ? 'W.O.' : match.chicasB) : ''}
                   </div>
@@ -67,7 +75,7 @@ export function ProjectionView({ onClose }: { onClose: () => void }) {
           </div>
         </>
       )}
-      <p style={{ textAlign: 'center', color: '#475569', marginTop: '32px', fontSize: '14px' }}>
+      <p style={{ textAlign: 'center', color: '#4a2228', marginTop: '32px', fontSize: '14px' }}>
         Toca para cerrar
       </p>
     </div>
