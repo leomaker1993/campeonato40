@@ -48,6 +48,11 @@ export const EMPTY_CHAMPIONSHIP: Championship = {
   updatedAt: Date.now(),
 };
 
+export function pairDisplay(pair: Pair | undefined | null): string {
+  if (!pair) return '';
+  return `${pair.jugador1} - ${pair.jugador2}`;
+}
+
 export const ROUND_NAMES: Record<number, string> = {
   32: 'Dieciseisavos',
   16: 'Octavos',

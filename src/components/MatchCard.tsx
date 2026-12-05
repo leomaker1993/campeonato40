@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Match, Pair } from '../types';
+import { Match, Pair, pairDisplay } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { useChampionship } from '../context/ChampionshipContext';
 import { registerResult, registerWalkover, correctMatch, assignTables, getCurrentRound } from '../lib/bracket';
@@ -126,11 +126,11 @@ export function MatchCard({ match, pairs, isThirdPlace }: Props) {
       </div>
 
       <div className={`match-pair ${match.ganadorId === match.pairAId ? 'winner' : ''}`}>
-        <span>{pairA?.nombre ?? 'TBD'}</span>
+        <span>{pairDisplay(pairA) || 'TBD'}</span>
         <span>{match.estado === 'finalizado' ? match.chicasA : ''}</span>
       </div>
       <div className={`match-pair ${match.ganadorId === match.pairBId ? 'winner' : ''}`}>
-        <span>{pairB?.nombre ?? 'TBD'}</span>
+        <span>{pairDisplay(pairB) || 'TBD'}</span>
         <span>{match.estado === 'finalizado' ? match.chicasB : ''}</span>
       </div>
 
@@ -146,10 +146,10 @@ export function MatchCard({ match, pairs, isThirdPlace }: Props) {
               <button className="btn-primary btn-small w-full" onClick={() => setShowScoreForm(true)}>
                 Resultado
               </button>
-              <button className="btn-secondary btn-small" onClick={() => handleWalkover(match.pairAId!)} title={`W.O. gana ${pairA?.nombre}`}>
+              <button className="btn-secondary btn-small" onClick={() => handleWalkover(match.pairAId!)} title={`W.O. gana ${pairDisplay(pairA)}`}>
                 W.O.A
               </button>
-              <button className="btn-secondary btn-small" onClick={() => handleWalkover(match.pairBId!)} title={`W.O. gana ${pairB?.nombre}`}>
+              <button className="btn-secondary btn-small" onClick={() => handleWalkover(match.pairBId!)} title={`W.O. gana ${pairDisplay(pairB)}`}>
                 W.O.B
               </button>
             </div>

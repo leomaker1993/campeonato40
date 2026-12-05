@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>QR - Campeonato de 40 - Fiestas de Quito 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #fff;
+    }
+    .page { width: 210mm; text-align: center; padding: 20mm; }
+    .banner {
+      background: linear-gradient(135deg, #d4a824, #f5d060, #d4a824);
+      padding: 8px 0; font-size: 12px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: #1a0a0a; border-radius: 8px 8px 0 0;
+    }
+    .header-block {
+      background: #1a0a0a; padding: 28px 16px 24px;
+      border-radius: 0 0 8px 8px; margin-bottom: 28px;
+    }
+    .logo {
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 3px solid #d4a824; object-fit: cover; margin-bottom: 10px;
+    }
+    .org-name {
+      font-family: 'Playfair Display', serif; font-size: 18px;
+      font-weight: 700; color: #f5d060; letter-spacing: 1px; text-transform: uppercase;
+    }
+    .org-sub {
+      font-size: 12px; color: #c4a882; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 14px;
+    }
+    .divider {
+      height: 2px; background: linear-gradient(90deg, #c41e3a, #d4a824, #003da5);
+      border: none; margin: 14px auto; width: 60%;
+    }
+    .title {
+      font-family: 'Playfair Display', serif; font-size: 32px;
+      font-weight: 900; color: #f5d060;
+    }
+    .fiestas {
+      font-size: 13px; color: #c4a882; letter-spacing: 2px;
+      text-transform: uppercase; margin-top: 4px;
+    }
+    .qr-section { margin: 28px 0; }
+    .qr-box {
+      display: inline-block; padding: 20px;
+      border: 3px solid #1a0a0a; border-radius: 14px;
+    }
+    .qr-box img, .qr-box canvas { display: block; }
+    .scan-text {
+      font-size: 18px; font-weight: 600; margin-top: 16px; color: #1a0a0a;
+    }
+    .url {
+      font-size: 12px; color: #666; margin-top: 10px; word-break: break-all;
+    }
+    .footer { margin-top: 28px; font-size: 11px; color: #999; }
+    .btn-print {
+      margin-top: 20px; padding: 12px 32px; font-size: 16px;
+      cursor: pointer; border-radius: 8px; border: 2px solid #1a0a0a;
+      background: #f5d060; font-weight: 600;
+    }
+    .btn-print:hover { background: #d4a824; }
+    @media print {
+      body { background: #fff; }
+      .page { padding: 15mm; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="banner">Fiestas de Quito 2026</div>
+    <div class="header-block">
+      <img src="public/logo-vieja-guardia.jpg" alt="Amigos de la Vieja Guardia" class="logo"><br>
+      <div class="org-name">Amigos de la Vieja Guardia</div>
+      <div class="org-sub">Comité del Pueblo</div>
+      <hr class="divider">
+      <div class="title">Campeonato de 40</div>
+      <div class="fiestas">Fiestas de Quito 2026</div>
+    </div>
+
+    <div class="qr-section">
+      <div class="qr-box">
+        <img id="qr" alt="QR Code" width="280" height="280">
+      </div>
+      <div class="scan-text">📱 Escanea para seguir el campeonato en vivo</div>
+      <div class="url">https://leomaker1993.github.io/campeonato40/</div>
+    </div>
+
+    <div class="footer">Organizado por Amigos de la Vieja Guardia - Comité del Pueblo</div>
+    <button class="btn-print no-print" onclick="window.print()">🖨️ Imprimir</button>
+  </div>
+
+  <script>
+    // QR Code generator - generates QR as SVG data URI
+    (function() {
+      const URL = "https://leomaker1993.github.io/campeonato40/";
+
+      // Use the Google Charts QR API as a reliable fallback rendered as an img
+      const size = 280;
+      const img = document.getElementById("qr");
+      img.src = "https://api.qrserver.com/v1/create-qr-code/?size=" + size + "x" + size + "&data=" + encodeURIComponent(URL) + "&ecc=H";
+      img.width = size;
+      img.height = size;
+      img.style.display = "block";
+
+      img.onerror = function() {
+        // Fallback: render URL as text if API unavailable
+        const div = document.createElement("div");
+        div.style.cssText = "width:280px;height:280px;display:flex;align-items:center;justify-content:center;border:2px dashed #ccc;font-size:14px;color:#666;text-align:center;padding:20px;";
+        div.textContent = "Abre este archivo en un navegador con internet para ver el QR: " + URL;
+        img.replaceWith(div);
+      };
+    })();
+  </script>
+</body>
+</html>

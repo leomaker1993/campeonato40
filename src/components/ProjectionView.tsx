@@ -1,5 +1,6 @@
 import { useChampionship } from '../context/ChampionshipContext';
 import { getCurrentRound, getRoundName } from '../lib/bracket';
+import { pairDisplay } from '../types';
 
 export function ProjectionView({ onClose }: { onClose: () => void }) {
   const { data } = useChampionship();
@@ -27,7 +28,7 @@ export function ProjectionView({ onClose }: { onClose: () => void }) {
         <div className="text-center">
           <div style={{ fontSize: '80px', marginBottom: '16px' }}>🏆</div>
           <div style={{ fontFamily: "'Playfair Display', serif", fontSize: '42px', fontWeight: 900, color: '#f5d060', textShadow: '0 2px 12px rgba(212,168,36,0.4)' }}>
-            {data.pairs.find(p => p.id === finalMatch!.ganadorId)?.nombre}
+            {pairDisplay(data.pairs.find(p => p.id === finalMatch!.ganadorId))}
           </div>
           <div style={{ fontSize: '18px', color: '#c4a882', marginTop: '8px', textTransform: 'uppercase', letterSpacing: '3px' }}>Campeon</div>
         </div>
@@ -60,14 +61,14 @@ export function ProjectionView({ onClose }: { onClose: () => void }) {
                     color: match.ganadorId === match.pairAId ? '#f5d060' : '#fef3e2',
                     marginBottom: '4px',
                   }}>
-                    {pairA?.nombre} {match.estado === 'finalizado' ? (match.walkover ? 'W.O.' : match.chicasA) : ''}
+                    {pairDisplay(pairA)} {match.estado === 'finalizado' ? (match.walkover ? 'W.O.' : match.chicasA) : ''}
                   </div>
                   <div style={{
                     fontSize: '20px',
                     fontWeight: match.ganadorId === match.pairBId ? 700 : 400,
                     color: match.ganadorId === match.pairBId ? '#f5d060' : '#fef3e2',
                   }}>
-                    {pairB?.nombre} {match.estado === 'finalizado' ? (match.walkover ? 'W.O.' : match.chicasB) : ''}
+                    {pairDisplay(pairB)} {match.estado === 'finalizado' ? (match.walkover ? 'W.O.' : match.chicasB) : ''}
                   </div>
                 </div>
               );

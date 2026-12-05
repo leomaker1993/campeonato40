@@ -4,7 +4,6 @@ import { Pair } from '../types';
 
 export function Inscription() {
   const { data, update } = useChampionship();
-  const [nombre, setNombre] = useState('');
   const [jugador1, setJugador1] = useState('');
   const [jugador2, setJugador2] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -13,7 +12,6 @@ export function Inscription() {
   const isLocked = data.status !== 'inscripcion';
 
   const resetForm = () => {
-    setNombre('');
     setJugador1('');
     setJugador2('');
     setEditingId(null);
@@ -22,16 +20,18 @@ export function Inscription() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!nombre.trim() || !jugador1.trim() || !jugador2.trim()) {
-      setError('Todos los campos son requeridos');
+    if (!jugador1.trim() || !jugador2.trim()) {
+      setError('Los dos nombres son requeridos');
       return;
     }
 
+    const nombre = `${jugador1.trim()} - ${jugador2.trim()}`;
+
     const isDuplicate = data.pairs.some(
-      p => p.nombre.toLowerCase() === nombre.trim().toLowerCase() && p.id !== editingId
+      p => p.nombre.toLowerCase() === nombre.toLowerCase() && p.id !== editingId
     );
     if (isDuplicate) {
-      setError('Ya existe una pareja con ese nombre');
+      setError('Ya existe esa pareja');
       return;
     }
 
@@ -46,14 +46,14 @@ export function Inscription() {
           ...c,
           pairs: c.pairs.map(p =>
             p.id === editingId
-              ? { ...p, nombre: nombre.trim(), jugador1: jugador1.trim(), jugador2: jugador2.trim() }
+              ? { ...p, nombre, jugador1: jugador1.trim(), jugador2: jugador2.trim() }
               : p
           ),
         };
       } else {
         const newPair: Pair = {
           id: `pair_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          nombre: nombre.trim(),
+          nombre,
           jugador1: jugador1.trim(),
           jugador2: jugador2.trim(),
         };
@@ -64,7 +64,6 @@ export function Inscription() {
   };
 
   const handleEdit = (pair: Pair) => {
-    setNombre(pair.nombre);
     setJugador1(pair.jugador1);
     setJugador2(pair.jugador2);
     setEditingId(pair.id);
@@ -90,16 +89,12 @@ export function Inscription() {
       {!isLocked && (
         <form onSubmit={handleSubmit} className="card">
           <div className="form-group">
-            <label>Nombre de la pareja</label>
-            <input value={nombre} onChange={e => setNombre(e.target.value)} placeholder="Ej: Los Ases" />
-          </div>
-          <div className="form-group">
             <label>Jugador 1</label>
-            <input value={jugador1} onChange={e => setJugador1(e.target.value)} placeholder="Nombre" />
+            <input value={jugador1} onChange={e => setJugador1(e.target.value)} placeholder="Nombre del jugador 1" />
           </div>
           <div className="form-group">
             <label>Jugador 2</label>
-            <input value={jugador2} onChange={e => setJugador2(e.target.value)} placeholder="Nombre" />
+            <input value={jugador2} onChange={e => setJugador2(e.target.value)} placeholder="Nombre del jugador 2" />
           </div>
           {error && <p className="text-danger text-sm mb-8">{error}</p>}
           <div className="flex-row gap-8">
@@ -130,8 +125,7 @@ export function Inscription() {
           <div key={pair.id} className="card flex-between">
             <div>
               <span className="text-muted text-sm">{idx + 1}.</span>{' '}
-              <span className="font-bold">{pair.nombre}</span>
-              <p className="text-sm text-muted">{pair.jugador1} & {pair.jugador2}</p>
+              <span className="font-bold">{pair.jugador1} - {pair.jugador2}</span>
             </div>
             {!isLocked && (
               <div className="flex-row gap-8">

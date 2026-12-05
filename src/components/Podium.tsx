@@ -1,4 +1,5 @@
 import { useChampionship } from '../context/ChampionshipContext';
+import { pairDisplay } from '../types';
 
 export function Podium() {
   const { data } = useChampionship();
@@ -25,23 +26,20 @@ export function Podium() {
       <div className="podium-place">
         <div className="trophy">🏆</div>
         <div className="label">Campeon</div>
-        <div className="name">{champion?.nombre}</div>
-        <div className="players">{champion?.jugador1} & {champion?.jugador2}</div>
+        <div className="name">{pairDisplay(champion)}</div>
       </div>
 
       <div className="podium-place">
         <div className="trophy">🥈</div>
         <div className="label">Subcampeon</div>
-        <div className="name">{runnerUp?.nombre}</div>
-        <div className="players">{runnerUp?.jugador1} & {runnerUp?.jugador2}</div>
+        <div className="name">{pairDisplay(runnerUp)}</div>
       </div>
 
       {thirdPlace && (
         <div className="podium-place">
           <div className="trophy">🥉</div>
           <div className="label">Tercer Puesto</div>
-          <div className="name">{thirdPlace.nombre}</div>
-          <div className="players">{thirdPlace.jugador1} & {thirdPlace.jugador2}</div>
+          <div className="name">{pairDisplay(thirdPlace)}</div>
         </div>
       )}
     </div>

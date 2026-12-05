@@ -1,5 +1,6 @@
 import { useChampionship } from '../context/ChampionshipContext';
 import { getRoundName } from '../lib/bracket';
+import { pairDisplay } from '../types';
 
 export function BracketView() {
   const { data } = useChampionship();
@@ -37,14 +38,14 @@ export function BracketView() {
                       match.ganadorId === match.pairAId && match.ganadorId ? 'winner' :
                       !match.pairAId && isBye ? 'bye' : ''
                     }`}>
-                      <span>{pairA?.nombre ?? (match.pairAId ? '?' : isBye ? 'BYE' : '—')}</span>
+                      <span>{pairA ? pairDisplay(pairA) : (match.pairAId ? '?' : isBye ? 'BYE' : '—')}</span>
                       <span>{match.estado === 'finalizado' && !isBye ? (match.walkover ? 'W.O.' : match.chicasA) : ''}</span>
                     </div>
                     <div className={`bracket-match-pair ${
                       match.ganadorId === match.pairBId && match.ganadorId ? 'winner' :
                       !match.pairBId && isBye ? 'bye' : ''
                     }`}>
-                      <span>{pairB?.nombre ?? (match.pairBId ? '?' : isBye ? 'BYE' : '—')}</span>
+                      <span>{pairB ? pairDisplay(pairB) : (match.pairBId ? '?' : isBye ? 'BYE' : '—')}</span>
                       <span>{match.estado === 'finalizado' && !isBye ? (match.walkover ? 'W.O.' : match.chicasB) : ''}</span>
                     </div>
                   </div>
@@ -61,11 +62,11 @@ export function BracketView() {
             <div className="bracket-round-title">Tercer Puesto</div>
             <div className="bracket-match">
               <div className={`bracket-match-pair ${data.thirdPlaceMatch.ganadorId === data.thirdPlaceMatch.pairAId ? 'winner' : ''}`}>
-                <span>{data.pairs.find(p => p.id === data.thirdPlaceMatch!.pairAId)?.nombre ?? '—'}</span>
+                <span>{pairDisplay(data.pairs.find(p => p.id === data.thirdPlaceMatch!.pairAId)) || '—'}</span>
                 <span>{data.thirdPlaceMatch.estado === 'finalizado' ? (data.thirdPlaceMatch.walkover ? 'W.O.' : data.thirdPlaceMatch.chicasA) : ''}</span>
               </div>
               <div className={`bracket-match-pair ${data.thirdPlaceMatch.ganadorId === data.thirdPlaceMatch.pairBId ? 'winner' : ''}`}>
-                <span>{data.pairs.find(p => p.id === data.thirdPlaceMatch!.pairBId)?.nombre ?? '—'}</span>
+                <span>{pairDisplay(data.pairs.find(p => p.id === data.thirdPlaceMatch!.pairBId)) || '—'}</span>
                 <span>{data.thirdPlaceMatch.estado === 'finalizado' ? (data.thirdPlaceMatch.walkover ? 'W.O.' : data.thirdPlaceMatch.chicasB) : ''}</span>
               </div>
             </div>
