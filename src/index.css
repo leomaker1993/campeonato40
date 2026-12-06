@@ -339,6 +339,24 @@ input:focus, select:focus {
   font-style: italic;
 }
 
+.clasificatoria-section {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.clasificatoria-matches {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.clasificatoria-matches .bracket-match {
+  min-width: 200px;
+  flex: 1;
+  max-width: 300px;
+}
+
 .modal-overlay {
   position: fixed;
   top: 0;

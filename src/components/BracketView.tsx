@@ -1,6 +1,29 @@
 import { useChampionship } from '../context/ChampionshipContext';
-import { getRoundName } from '../lib/bracket';
-import { pairDisplay } from '../types';
+import { getRoundName, getFirstRound } from '../lib/bracket';
+import { pairDisplay, Pair, Match } from '../types';
+
+function MatchBox({ match, pairs }: { match: Match; pairs: Pair[] }) {
+  const pairA = pairs.find(p => p.id === match.pairAId);
+  const pairB = pairs.find(p => p.id === match.pairBId);
+  const isFirstRoundBye = match.ganadorId && match.estado === 'finalizado' && (!match.pairAId || !match.pairBId);
+
+  return (
+    <div className="bracket-match">
+      <div className={`bracket-match-pair ${
+        match.ganadorId === match.pairAId && match.ganadorId ? 'winner' : ''
+      }`}>
+        <span>{pairA ? pairDisplay(pairA) : (match.pairAId ? '?' : '—')}</span>
+        <span>{match.estado === 'finalizado' && !isFirstRoundBye ? (match.walkover ? 'W.O.' : match.chicasA) : ''}</span>
+      </div>
+      <div className={`bracket-match-pair ${
+        match.ganadorId === match.pairBId && match.ganadorId ? 'winner' : ''
+      }`}>
+        <span>{pairB ? pairDisplay(pairB) : (match.pairBId ? '?' : '—')}</span>
+        <span>{match.estado === 'finalizado' && !isFirstRoundBye ? (match.walkover ? 'W.O.' : match.chicasB) : ''}</span>
+      </div>
+    </div>
+  );
+}
 
 export function BracketView() {
   const { data } = useChampionship();
@@ -14,12 +37,32 @@ export function BracketView() {
     );
   }
 
+  const firstRound = getFirstRound(data.matches);
+  const firstRoundMatches = data.matches.filter(m => m.ronda === firstRound);
+  const byeCount = firstRoundMatches.filter(m => !m.pairAId || !m.pairBId).length;
+  const realFirstRoundMatches = firstRoundMatches
+    .filter(m => m.pairAId && m.pairBId)
+    .sort((a, b) => a.posicion - b.posicion);
+  const hasByes = byeCount > 0;
+
   const rounds = [...new Set(data.matches.map(m => m.ronda))].sort((a, b) => b - a);
+  const displayRounds = hasByes ? rounds.filter(r => r !== firstRound) : rounds;
 
   return (
     <div className="bracket-container">
+      {hasByes && realFirstRoundMatches.length > 0 && (
+        <div className="clasificatoria-section">
+          <div className="bracket-round-title">Clasificatoria</div>
+          <div className="clasificatoria-matches">
+            {realFirstRoundMatches.map(match => (
+              <MatchBox key={match.id} match={match} pairs={data.pairs} />
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="bracket">
-        {rounds.map(round => {
+        {displayRounds.map(round => {
           const roundMatches = data.matches
             .filter(m => m.ronda === round)
             .sort((a, b) => a.posicion - b.posicion);
@@ -27,30 +70,9 @@ export function BracketView() {
           return (
             <div key={round} className="bracket-round">
               <div className="bracket-round-title">{getRoundName(round)}</div>
-              {roundMatches.map(match => {
-                const pairA = data.pairs.find(p => p.id === match.pairAId);
-                const pairB = data.pairs.find(p => p.id === match.pairBId);
-                const isBye = (match.pairAId && !match.pairBId) || (!match.pairAId && match.pairBId);
-
-                return (
-                  <div key={match.id} className="bracket-match">
-                    <div className={`bracket-match-pair ${
-                      match.ganadorId === match.pairAId && match.ganadorId ? 'winner' :
-                      !match.pairAId && isBye ? 'bye' : ''
-                    }`}>
-                      <span>{pairA ? pairDisplay(pairA) : (match.pairAId ? '?' : isBye ? 'BYE' : '—')}</span>
-                      <span>{match.estado === 'finalizado' && !isBye ? (match.walkover ? 'W.O.' : match.chicasA) : ''}</span>
-                    </div>
-                    <div className={`bracket-match-pair ${
-                      match.ganadorId === match.pairBId && match.ganadorId ? 'winner' :
-                      !match.pairBId && isBye ? 'bye' : ''
-                    }`}>
-                      <span>{pairB ? pairDisplay(pairB) : (match.pairBId ? '?' : isBye ? 'BYE' : '—')}</span>
-                      <span>{match.estado === 'finalizado' && !isBye ? (match.walkover ? 'W.O.' : match.chicasB) : ''}</span>
-                    </div>
-                  </div>
-                );
-              })}
+              {roundMatches.map(match => (
+                <MatchBox key={match.id} match={match} pairs={data.pairs} />
+              ))}
             </div>
           );
         })}
@@ -60,16 +82,7 @@ export function BracketView() {
         <div className="mt-16">
           <div className="bracket-round">
             <div className="bracket-round-title">Tercer Puesto</div>
-            <div className="bracket-match">
-              <div className={`bracket-match-pair ${data.thirdPlaceMatch.ganadorId === data.thirdPlaceMatch.pairAId ? 'winner' : ''}`}>
-                <span>{pairDisplay(data.pairs.find(p => p.id === data.thirdPlaceMatch!.pairAId)) || '—'}</span>
-                <span>{data.thirdPlaceMatch.estado === 'finalizado' ? (data.thirdPlaceMatch.walkover ? 'W.O.' : data.thirdPlaceMatch.chicasA) : ''}</span>
-              </div>
-              <div className={`bracket-match-pair ${data.thirdPlaceMatch.ganadorId === data.thirdPlaceMatch.pairBId ? 'winner' : ''}`}>
-                <span>{pairDisplay(data.pairs.find(p => p.id === data.thirdPlaceMatch!.pairBId)) || '—'}</span>
-                <span>{data.thirdPlaceMatch.estado === 'finalizado' ? (data.thirdPlaceMatch.walkover ? 'W.O.' : data.thirdPlaceMatch.chicasB) : ''}</span>
-              </div>
-            </div>
+            <MatchBox match={data.thirdPlaceMatch} pairs={data.pairs} />
           </div>
         </div>
       )}
